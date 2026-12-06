@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
-  <meta name="description" content="Get a current result from ScamTracking’s Telegram bot or use the offline guide to assess an unfamiliar account.">
+  <meta name="description" content="Search ScamTracking’s published list by Telegram username or numeric user ID.">
   <meta property="og:title" content="Check an account · ScamTracking">
-  <meta property="og:description" content="Get a current result from ScamTracking’s Telegram bot or use the offline guide to assess an unfamiliar account.">
+  <meta property="og:description" content="Search ScamTracking’s published list by Telegram username or numeric user ID.">
   <meta property="og:type" content="website">
   <title>Check an account · ScamTracking</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -21,20 +21,31 @@
   <nav id="site-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../guides/index.html" aria-current="location">Field guide</a><a href="../notes/index.html">Project notes</a><a href="../about/index.html">About</a></nav>
   <a class="channel-link" href="https://t.me/scamtracking"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 17-7-3 17-5.5-5-3 3v-5l8-7-10 6-3.5-2Z"/></svg><span>Telegram channel</span></a>
 </div></header>
-<main id="main"><div class="inner-shell"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span>/</span><a href="../guides/index.html">Field guide</a><span>/</span><span>Check an account</span></nav><div class="article-layout"><article><header class="article-intro"><div class="eyebrow"><b></b>Account lookup</div><h1>Check an account</h1><p>Get a current result from ScamTracking’s Telegram bot or use the offline guide to assess an unfamiliar account.</p></header><div class="prose"><h2 id="lookup">Check an account with the Telegram bot</h2>
-<p>This file copy works offline. For a current account check, open <a href="https://t.me/ScamTrackingBot">@ScamTrackingBot</a> in Telegram and choose the account lookup. If you’re offline now, <a href="../unlisted/index.html">use the unlisted account guide</a> to review the message you received.</p>
+<main id="main"><div class="inner-shell"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Overview</a><span>/</span><a href="../guides/index.html">Field guide</a><span>/</span><span>Check an account</span></nav><div class="article-layout"><article><header class="article-intro"><div class="eyebrow"><b></b>Account lookup</div><h1>Check an account</h1><p>Search ScamTracking’s published list by Telegram username or numeric user ID.</p></header><div class="prose"><h2 id="lookup">Search the FAST list</h2>
+<form id="account-check" class="account-lookup" role="search" aria-labelledby="lookup" hidden>
+  <label for="account-query">Telegram username or numeric user ID</label>
+  <div class="lookup-controls">
+    <input id="account-query" type="text" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="lookup-hint lookup-privacy">
+    <button class="button primary" type="submit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 4.5 4.5"/></svg>Check account</button>
+  </div>
+  <p id="lookup-hint">You can also paste a Telegram profile link, such as <span>t.me/username</span>.</p>
+  <p id="lookup-privacy">Your browser searches ScamTracking’s published list. The username or ID you enter stays on your device.</p>
+  <div id="lookup-result" class="lookup-result" role="status" aria-live="polite" aria-atomic="true"></div>
+</form>
+<script type="module" src="../lookup.js"></script>
+<noscript><p>The website lookup uses JavaScript. Open the Telegram bot below to check an account.</p></noscript>
 <h2 id="no-username">Check a forwarded message in Telegram</h2>
 <p>If you have a message from the account, open <strong>@ScamTrackingBot</strong>, press <strong>Start</strong>, and choose the account lookup. Forward the original message with the sender attached. If Telegram hides the sender, you can use their numeric user ID or current @username.</p>
 <a class="button secondary" href="https://t.me/ScamTrackingBot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 17-7-3 17-5.5-5-3 3v-5l8-7-10 6-3.5-2Z"/></svg>Open the lookup bot</a>
 <p>For a private check, you can also message the project channel. To share a check with a group, reply to the person’s message with <code>@ScamTrackingBot</code>. Everyone in the chat can see the result. The project documents a five-per-day limit for this guest lookup method. <a href="https://t.me/scamtracking?direct">Message the channel</a>.</p>
 <h2 id="result">Read the result in context</h2>
 <ul><li><strong>Listed.</strong> Open the linked Listings topic. Read the stated reason and follow-up discussion. If an older entry has no written reason, ask the reviewers in its topic.</li>
-<li><strong>No match.</strong> The bot found no published listing for the account you checked. An incident may be new or still under review. If an unfamiliar artist or roommate wants money, start with someone you already know who personally knows them. Have that person help you reach the artist or roommate through an existing connection. <a href="../unlisted/index.html">Assess an unlisted account</a>.</li>
+<li><strong>No match.</strong> The web lookup found no published listing for the identifier you entered. An incident may be new or still under review. If an unfamiliar artist or roommate wants money, start with someone you already know who personally knows them. Have that person help you reach the artist or roommate through an existing connection. <a href="../unlisted/index.html">Assess an unlisted account</a>.</li>
 <li><strong>Deleted account.</strong> The feed can retain the listing for a Telegram account that has been deleted. A new account using its old handle has a different numeric ID.</li>
 <li><strong>An old topic still exists.</strong> A topic may remain after the team removes an account. The Telegram bot can show a removed status. Check its current reply before sharing an older listing.</li></ul>
 <p>Telegram usernames can change hands. The numeric user ID stays with the account. If a handle match or an old topic points to a different ID, check with the bot and ask a volunteer to review the discrepancy. <a href="../scamtypes/recycled-username/index.html#old-handle">See a documented case of a handle changing hands</a> · <a href="../remove/index.html">Request a correction</a>.</p>
 <p>Telegram’s built-in search has missed accounts that were already listed. Use the lookup bot for a fresh, timestamped answer. When sharing it, forward the bot’s original reply so readers can see its source.</p>
 <p class="sources">Project guidance · <a href="https://t.me/scamtracking/4894">Account lookups</a> · <a href="https://t.me/scamtracking/4605">Guest lookup limits</a> · <a href="https://t.me/scamtracking/4910">Current bot handle</a></p>
-</div></article><aside class="toc"><div class="eyebrow">On this page</div><a href="#lookup">Check an account with the Telegram bot</a><a href="#no-username">Check a forwarded message in Telegram</a><a href="#result">Read the result in context</a><a class="toc-home" href="../guides/index.html">Browse all guides</a></aside></div></div></main>
+</div></article><aside class="toc"><div class="eyebrow">On this page</div><a href="#lookup">Search the FAST list</a><a href="#no-username">Check a forwarded message in Telegram</a><a href="#result">Read the result in context</a><a class="toc-home" href="../guides/index.html">Browse all guides</a></aside></div></div></main>
 <footer><div class="shell foot-row"><div><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><i></i></span><span>ScamTracking</span></a><p>Furry Assisted Scam Tracking</p></div><nav aria-label="Footer navigation"><a href="../groups/index.html">Telegram directory</a><a href="../rules/index.html">Community rules</a><a href="../about/index.html#use-of-ai">Use of AI policy</a><a href="../remove/index.html">Appeals</a><a href="https://t.me/scamtrackinglist/1205">Contact the admins</a></nav></div></footer>
 </body></html>
